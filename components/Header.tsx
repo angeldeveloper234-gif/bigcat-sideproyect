@@ -5,6 +5,7 @@ import { CONTACT_INFO, LOGO_LIGHT, LOGO_DARK, NAV_LINKS } from '../constants';
 import LocationModal from './LocationModal';
 import { useWhatsapp } from '../src/lib/whatsappContexto';
 import { abrirPanelWhatsapp } from './WhatsappPanel';
+import { LOGO_NAVIDAD, useNavidad } from '../src/lib/navidad';
 
 const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,6 +16,7 @@ const Header: React.FC = () => {
   // En sede, servicio o cobertura el mensaje de WhatsApp ya se conoce: el
   // botón abre el chat directo. En el resto se elige la sede en el modal.
   const wa = useWhatsapp();
+  const navidad = useNavidad();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,10 +40,11 @@ const Header: React.FC = () => {
             <Link to="/" className="flex-shrink-0 flex items-center gap-2 group">
               <div className="relative h-[88px] lg:h-[114px] flex items-center">
                 <img
-                  src={LOGO_DARK}
+                  src={navidad ? LOGO_NAVIDAD.src : LOGO_DARK}
+                  srcSet={navidad ? LOGO_NAVIDAD.srcSet : undefined}
                   alt="Big Cat Control de Plagas"
-                  width={320}
-                  height={320}
+                  width={navidad ? LOGO_NAVIDAD.width : 320}
+                  height={navidad ? LOGO_NAVIDAD.height : 320}
                   className="h-full w-auto object-contain transition-transform group-hover:scale-105"
                 />
               </div>
