@@ -27,6 +27,8 @@ export default defineConfig(({ mode }) => {
       },
       plugins: [react()],
       define: {
+        // Lo usa el logo navideño (src/lib/navidad.ts).
+        __BUILD_TIME__: JSON.stringify(Date.now()),
         'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
         'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
       },
